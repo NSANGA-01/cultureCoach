@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Safari OS — Design Tokens (Dark Default + Light Mode)
+   Aligned with Safari OS brand & design system specification
+   ========================================================================== */
+
+:root {
+  color-scheme: dark light;
+
+  /* Core Canvas & Typography */
+  --token-bg-base: #090909;
+  --token-ink: #ffffff;
+  --token-ink-soft: rgb(255 255 255 / 0.84);
+  --token-ink-faint: rgb(255 255 255 / 0.62);
+  --token-line: rgb(255 255 255 / 0.16);
+  --token-line-subtle: rgb(255 255 255 / 0.09);
+
+  /* Brand & Semantic Palette */
+  --token-accent: #a3323c;
+  --token-accent-strong: #c23f4b;
+  --token-accent-soft: rgb(163 50 60 / 0.16);
+
+  --token-gilt: #b08d42;
+  --token-gilt-soft: rgb(176 141 66 / 0.15);
+
+  --token-cobalt: #4a6da3;
+  --token-cobalt-strong: #6488c4;
+  --token-cobalt-soft: rgb(74 109 163 / 0.18);
+
+  --token-danger: #a3323c;
+  --token-warning: #b08d42;
+  --token-success: #5c7a52;
+  --token-success-soft: rgb(92 122 82 / 0.18);
+
+  /* Chrome & Surfaces */
+  --chrome-bg: #0f0f0f;
+  --surface-muted: #141414;
+  --surface-solid: #111111;
+  --surface-solid-raised: #1a1a1a;
+
+  /* Glass Surfaces (Dark) */
+  --glass-bg: rgb(16 16 16 / 0.68);
+  --glass-bg-raised: rgb(26 26 26 / 0.74);
+  --glass-border: rgb(255 255 255 / 0.16);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --glass-blur: blur(16px) saturate(1.18);
+  --glass-shadow: 0 12px 36px rgb(0 0 0 / 0.28);
+
+  /* Scrims */
+  --scrim-hero: linear-gradient(135deg, rgb(9 9 9 / 0.92) 0%, rgb(16 14 14 / 0.84) 55%, rgb(163 50 60 / 0.14) 100%);
+  --scrim-media: linear-gradient(to top, rgb(9 9 9 / 0.90) 0%, rgb(9 9 9 / 0.35) 55%, transparent 100%);
+
+  /* Typography */
+  --font-sans: "Kumbh Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Alfa Slab One", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout, Radii & Motion */
+  --container-max: 1180px;
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="light"] {
+  --token-bg-base: #f2ede0;
+  --token-ink: #201c16;
+  --token-ink-soft: #56503f;
+  --token-ink-faint: #7c7561;
+  --token-line: rgb(32 28 20 / 0.16);
+  --token-line-subtle: rgb(32 28 20 / 0.09);
+
+  --token-accent: #7a222b;
+  --token-accent-strong: #931f29;
+  --token-accent-soft: rgb(122 34 43 / 0.12);
+
+  --token-gilt: #8f6d2e;
+  --token-gilt-soft: rgb(143 109 46 / 0.13);
+
+  --token-cobalt: #24406b;
+  --token-cobalt-strong: #1b3054;
+  --token-cobalt-soft: rgb(36 64 107 / 0.12);
+
+  --token-danger: #7a222b;
+  --token-warning: #8f6d2e;
+  --token-success: #5c7a52;
+  --token-success-soft: rgb(92 122 82 / 0.14);
+
+  --chrome-bg: #fbf8f0;
+  --surface-muted: #ebe4d3;
+  --surface-solid: #faf6eb;
+  --surface-solid-raised: #fffdf7;
+
+  --glass-bg: rgb(251 248 240 / 0.78);
+  --glass-bg-raised: rgb(255 253 247 / 0.90);
+  --glass-border: rgb(32 28 20 / 0.16);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --glass-blur: blur(14px) saturate(1.12);
+  --glass-shadow: 0 10px 30px rgb(32 28 20 / 0.09);
+
+  --scrim-hero: linear-gradient(135deg, rgb(251 248 240 / 0.94) 0%, rgb(242 237 224 / 0.88) 55%, rgb(143 109 46 / 0.12) 100%);
+  --scrim-media: linear-gradient(to top, rgb(24 20 14 / 0.88) 0%, rgb(24 20 14 / 0.30) 55%, transparent 100%);
+}
+
+/* Tailwind v4 theme bridge for semantic utilities */
+@theme inline {
+  --color-brand: var(--token-accent);
+  --color-brand-strong: var(--token-accent-strong);
+  --color-brand-soft: var(--token-accent-soft);
+  --color-gilt: var(--token-gilt);
+  --color-gilt-soft: var(--token-gilt-soft);
+  --color-accent: var(--token-cobalt);
+  --color-info-strong: var(--token-cobalt-strong);
+  --color-info-soft: var(--token-cobalt-soft);
+  --color-danger: var(--token-danger);
+  --color-warning: var(--token-warning);
+  --color-success: var(--token-success);
+  --color-success-soft: var(--token-success-soft);
+  --color-ink: var(--token-ink);
+  --color-ink-soft: var(--token-ink-soft);
+  --color-ink-faint: var(--token-ink-faint);
+  --color-line: var(--token-line);
+  --color-surface-muted: var(--surface-muted);
+  --color-chrome: var(--chrome-bg);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+  --radius-pill: var(--radius-pill);
+}
+
+@layer base {
+  html {
+    background-color: var(--token-bg-base);
+    color: var(--token-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--token-bg-base);
+    color: var(--token-ink);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 0%, var(--token-accent-soft), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 8%, var(--token-gilt-soft), transparent 58%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: var(--token-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--token-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Safari OS Utility & Pattern Classes
+   ========================================================================== */
+
+.app-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.chrome-surface {
+  background-color: var(--chrome-bg);
+  border-color: var(--token-line);
+}
+
+.panel-solid {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.panel-raised {
+  background-color: var(--glass-bg-raised);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.panel-subtle {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--token-line);
+  border-radius: var(--radius-control);
+}
+
+/* Eyebrow pattern (Gilt + leading dash, JetBrains Mono uppercase) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--token-gilt);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1px;
+  background-color: var(--token-gilt);
+  opacity: 0.85;
+}
+
+/* Safari OS Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; /* 44px touch target */
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-control);
+  background-color: var(--token-accent);
+  border: 1px solid var(--token-accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 220ms var(--ease-arch), transform 140ms var(--ease-arch);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-control);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--token-gilt);
+  color: var(--token-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 220ms var(--ease-arch), transform 140ms var(--ease-arch);
+}
+
+.btn-secondary:hover {
+  background-color: var(--token-gilt-soft);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-control);
+  color: var(--token-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 200ms var(--ease-arch), background-color 200ms var(--ease-arch);
+}
+
+.btn-ghost:hover {
+  color: var(--token-ink);
+  background-color: var(--token-line-subtle);
+}
+
+/* Form Input */
+.safari-input {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-muted);
+  border: 1px solid var(--token-line);
+  color: var(--token-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  transition: border-color 200ms var(--ease-arch), background-color 200ms var(--ease-arch);
+}
+
+.safari-input::placeholder {
+  color: var(--token-ink-faint);
+}
+
+.safari-input:focus {
+  border-color: var(--token-accent);
+  outline: none;
+}
+
+/* Section entrance animation (opacity + transform only) */
+@keyframes safariEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-safari-enter {
+  animation: safariEnter 320ms var(--ease-arch) both;
+}
+
+/* Skeleton shimmer */
+.skeleton-block {
+  background-color: var(--token-line-subtle);
+  border-radius: 6px;
+}
+
+/* Accessibility: Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .panel-solid {
+    background-color: var(--surface-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .panel-raised {
+    background-color: var(--surface-solid-raised);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-safari-enter,
+  .animate-pulse,
+  .animate-ping,
+  .animate-spin {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
